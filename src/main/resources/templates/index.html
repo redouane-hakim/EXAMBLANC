@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <title>Index page</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.3.1/dist/css/bootstrap.min.css"
+          integrity="sha384-ggOyR0iXCbMQv3Xipma34MD+dH/1fQ784/j6cY/iJTQUOhcWr7x9JvoRxT2MZw1T"
+          crossorigin="anonymous">
+</head>
+<body>
+
+<div class="p-3 m-2">
+    <div class="card">
+        <div class="card-header">Liste Conferences | <a href="addConference">Ajouter Conference</a></div>
+        <div class="card-body">
+
+            <div class="container">
+                <table class="table">
+                    <thead>
+                    <tr>
+                        <th>Reference</th>
+                        <th>Title</th>
+                        <th>description</th>
+                        <th>date</th>
+                        <th>heure debut</th>
+                        <th>heure fin</th>
+                        <th colspan="1">Action</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr th:each="p:${conferences}">
+                        <td th:text="${p.getId()}"></td>
+                        <td th:text="${p.getTitre()}"></td>
+                        <td th:text="${p.getDescription()}"></td>
+                        <td th:text="${p.getDate()}"></td>
+                        <td th:text="${p.getHeureDebut()}"></td>
+                        <td th:text="${p.getHeureFin()}"></td>
+                        <td><a th:href="@{deleteConference(id=${p.getId()})}">
+
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="red" class=" bi-trash"
+                                 viewBox="0 0 16 16">
+                                <path d="M5.5 5.5A.5.5 0 0 1 6 6v6a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5m2.5 0a.5.5 0 0 1 .5.5v6a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5m3 .5a.5.5 0 0 0-1 0v6a.5.5 0 0 0 1 0z"/>
+                                <path d="M14.5 3a1 1 0 0 1-1 1H13v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V4h-.5a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1H6a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1h3.5a1 1 0 0 1 1 1zM4.118 4 4 4.059V13a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1V4.059L11.882 4zM2.5 3h11V2h-11z"/>
+                            </svg>
+                        </a>
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+
+
+            </div>
+        </div>
+    </div>
+</div>
+
+
+</body>
+</html>
